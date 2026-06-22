@@ -1,0 +1,24 @@
+LR_IROM1 0x08000000 0x00020000
+{
+    ER_IROM1 0x08000000 0x00020000
+    {
+        *.o (RESET, +First)
+        *(InRoot$$Sections)
+        .ANY (+RO)
+        .ANY (+XO)
+    }
+
+    RW_IRAM1 0x24000000 0x00080000
+    {
+        .ANY (+RW +ZI)
+    }
+}
+
+LR_IROM2 0x90000000 0x01000000
+{
+    ER_IROM2 0x90000000 0x01000000
+    {
+        *(ExtFlashSection)
+        *(ExtFlashSection*)
+    }
+}
